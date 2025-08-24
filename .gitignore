@@ -1,0 +1,44 @@
+# ----------------------
+# Node.js (backend)
+# ----------------------
+backend/node_modules/
+backend/dist/
+backend/build/
+backend/coverage/
+backend/*.tsbuildinfo
+backend/.env
+backend/.env.local
+backend/.env.*.local
+backend/npm-debug.log*
+backend/yarn-debug.log*
+backend/yarn-error.log*
+backend/logs/
+backend/*.log
+backend/*.log.*
+
+# ----------------------
+# Frontend (React/Next.js or similar)
+# ----------------------
+frondend/node_modules/
+frondend/.next/
+frondend/out/
+frondend/build/
+frondend/dist/
+frondend/coverage/
+frondend/.env
+frondend/.env.local
+frondend/.env.*.local
+frondend/npm-debug.log*
+frondend/yarn-debug.log*
+frondend/yarn-error.log*
+frondend/logs/
+frondend/*.log
+
+# ----------------------
+# Common
+# ----------------------
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
