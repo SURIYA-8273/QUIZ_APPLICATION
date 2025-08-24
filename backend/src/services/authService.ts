@@ -1,4 +1,3 @@
-
 import db from "../config/db.js";
 import { AppError } from "../middlewares/errorHandler.js";
 import STATUS_CODES from "../utils/statusCodes.js";
@@ -19,7 +18,8 @@ class AuthService {
       [email]
     );
 
-    if (existing.length) throw new AppError("Email already registered", STATUS_CODES.BAD_REQUEST);
+    if (existing.length)
+      throw new AppError("Email already registered", STATUS_CODES.BAD_REQUEST);
 
     const hash = await hashPassword(password, 10);
 
@@ -52,13 +52,21 @@ class AuthService {
       email,
     ]);
 
-    if (!rows.length) throw new AppError("Invalid email or password", STATUS_CODES.UNAUTHORIZED);
+    if (!rows.length)
+      throw new AppError(
+        "Invalid email or password",
+        STATUS_CODES.UNAUTHORIZED
+      );
 
     const user = rows[0];
 
-    const match =await comparePassword(password, user.password_hash);
+    const match = await comparePassword(password, user.password_hash);
 
-    if (!match) throw new AppError("Invalid email or password", STATUS_CODES.UNAUTHORIZED);
+    if (!match)
+      throw new AppError(
+        "Invalid email or password",
+        STATUS_CODES.UNAUTHORIZED
+      );
 
     const token = generateToken(user.id, user.role);
 
